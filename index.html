@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#1e6f56" />
+  <title>Gaple Barudak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Peringatan Otomatis Mode Potret -->
+  <div id="portrait-warning" class="portrait-overlay" role="alert" aria-live="assertive">
+    <div class="portrait-card">
+      <div class="rotate-illustration" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="rotate-phone-svg" fill="none">
+          <rect
+            x="36"
+            y="18"
+            width="48"
+            height="84"
+            rx="10"
+            stroke="url(#goldGrad)"
+            stroke-width="3.5"
+            fill="rgba(74, 36, 16, 0.92)"
+          />
+          <line x1="52" y1="26" x2="68" y2="26" stroke="#ffdf4d" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="60" cy="92" r="3.2" fill="#ffdf4d" />
+          <path
+            d="M22 44 C14 58, 16 74, 28 84"
+            stroke="#fff3c4"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-dasharray="4 4"
+          />
+          <path
+            d="M98 76 C106 62, 104 46, 92 36"
+            stroke="#fff3c4"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-dasharray="4 4"
+          />
+          <defs>
+            <linearGradient id="goldGrad" x1="36" y1="18" x2="84" y2="102" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff4b8" />
+              <stop offset="50%" stop-color="#ffb312" />
+              <stop offset="100%" stop-color="#c96b00" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h2 class="portrait-title">Putar Layar ke Mode Landscape</h2>
+      <p class="portrait-desc">
+        Putar HP ke posisi horizontal agar kartu dan meja pas di layar.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Shell -->
+  <main class="table-shell">
+    <div class="table-frame">
+
+      <!-- VIEW 0: LANDING PAGE -->
+      <section id="view-landing" class="view view--active landing-view" aria-label="Beranda Gaple Barudak">
+        <div class="landing-backdrop" aria-hidden="true"></div>
+
+        <header class="landing-topbar">
+          <div class="landing-brand">
+            <div class="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 54 54" class="domino-emblem" fill="none">
+                <path d="M12 42 C4 35, 4 23, 14 20 C14 29, 17 36, 22 41 Z" fill="#46c978" stroke="#186b3d" stroke-width="1.4" />
+                <path d="M40 42 C49 37, 50 24, 41 21 C40 29, 37 36, 32 41 Z" fill="#32b265" stroke="#186b3d" stroke-width="1.4" />
+                <rect x="13" y="9" width="28" height="40" rx="6.5" transform="rotate(-8 27 29)" fill="#b71c1c" />
+                <rect x="13" y="6" width="28" height="40" rx="6.5" transform="rotate(-8 27 26)" fill="url(#ivoryTileLanding)" stroke="#fff7df" stroke-width="1.5" />
+                <line x1="17" y1="26" x2="37" y2="23.2" stroke="#b69d74" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="25.8" cy="15.6" r="2.7" fill="#c62828" />
+                <circle cx="22.5" cy="33.5" r="2.3" fill="#c62828" />
+                <circle cx="32.5" cy="32.1" r="2.3" fill="#c62828" />
+                <circle cx="28" cy="38.2" r="2.3" fill="#c62828" />
+                <defs>
+                  <linearGradient id="ivoryTileLanding" x1="13" y1="6" x2="41" y2="46" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="70%" stop-color="#faf1dc" />
+                    <stop offset="100%" stop-color="#e5d5b3" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="brand-title">GAPLE BARUDAK</h1>
+            </div>
+          </div>
+
+          <div class="landing-top-actions">
+            <button id="btn-landing-rules" type="button" class="btn-wood-circle" title="Aturan &amp; Poin" aria-label="Aturan dan Poin">
+              <svg viewBox="0 0 24 24" class="corner-icon" fill="none">
+                <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19a1 1 0 0 1 1 1v15.5a1 1 0 0 1-1 1H7.5A2.5 2.5 0 0 0 5 22V4.5z" fill="#ffe680" fill-opacity="0.35" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button id="btn-landing-settings" type="button" class="btn-wood-circle" title="Pengaturan" aria-label="Pengaturan">
+              <svg viewBox="0 0 24 24" class="corner-icon" fill="none">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="#ffe680" stroke="currentColor" stroke-width="1.8" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="#ffe680" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button id="btn-landing-sound" type="button" class="btn-wood-circle js-sound-toggle" title="Musik &amp; Suara" aria-label="Toggle Musik dan Suara">
+              <svg viewBox="0 0 24 24" class="corner-icon js-sound-on" fill="none">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffe680" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <svg viewBox="0 0 24 24" class="corner-icon js-sound-off hidden" fill="none">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffb4b4" fill-opacity="0.55" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+                <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="landing-cards-row">
+          <button id="btn-landing-play" type="button" class="landing-card landing-card--primary">
+            <div class="landing-card-emblem">
+              <svg viewBox="0 0 96 96" class="landing-svg-art" fill="none">
+                <ellipse cx="48" cy="78" rx="34" ry="8" fill="rgba(60, 20, 0, 0.35)" />
+                <!-- Gold coins -->
+                <circle cx="68" cy="68" r="12" fill="url(#coinGold3d)" stroke="#fff3b0" stroke-width="2" />
+                <circle cx="68" cy="64" r="12" fill="url(#coinGoldTop)" stroke="#fff7cf" stroke-width="2" />
+                <circle cx="68" cy="64" r="7.5" stroke="#b86b00" stroke-width="1.5" />
+                <!-- Back domino shadow & 3D thickness -->
+                <rect x="16" y="20" width="32" height="54" rx="7" transform="rotate(-14 32 47)" fill="#b71c1c" />
+                <rect x="16" y="16" width="32" height="54" rx="7" transform="rotate(-14 32 43)" fill="url(#tileIvory3d)" stroke="#fff8e0" stroke-width="2" />
+                <line x1="19" y1="43" x2="44" y2="37" stroke="#b69d74" stroke-width="2" stroke-linecap="round" />
+                <circle cx="29" cy="29" r="3.4" fill="#d91c1c" />
+                <circle cx="31" cy="54" r="2.8" fill="#1d4ed8" />
+                <circle cx="38" cy="59" r="2.8" fill="#1d4ed8" />
+                <!-- Front domino -->
+                <rect x="38" y="24" width="32" height="54" rx="7" transform="rotate(11 54 51)" fill="#b71c1c" />
+                <rect x="38" y="20" width="32" height="54" rx="7" transform="rotate(11 54 47)" fill="url(#tileIvory3d)" stroke="#fff8e0" stroke-width="2" />
+                <line x1="42" y1="45" x2="67" y2="50" stroke="#b69d74" stroke-width="2" stroke-linecap="round" />
+                <circle cx="51" cy="31" r="2.8" fill="#d91c1c" />
+                <circle cx="61" cy="39" r="2.8" fill="#d91c1c" />
+                <circle cx="47" cy="57" r="2.6" fill="#be123c" />
+                <circle cx="57" cy="59" r="2.6" fill="#be123c" />
+                <circle cx="51" cy="63" r="2.6" fill="#be123c" />
+                <circle cx="45" cy="67" r="2.6" fill="#be123c" />
+                <circle cx="55" cy="69" r="2.6" fill="#be123c" />
+                <defs>
+                  <linearGradient id="tileIvory3d" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="70%" stop-color="#faf1dc" />
+                    <stop offset="100%" stop-color="#e3d2ae" />
+                  </linearGradient>
+                  <linearGradient id="coinGold3d" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e68a00" />
+                    <stop offset="100%" stop-color="#9e4700" />
+                  </linearGradient>
+                  <linearGradient id="coinGoldTop" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff4b0" />
+                    <stop offset="55%" stop-color="#ffc124" />
+                    <stop offset="100%" stop-color="#e07b00" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <strong class="landing-card-title">Kamar Biasa</strong>
+          </button>
+
+          <button id="btn-landing-rules-card" type="button" class="landing-card landing-card--emerald">
+            <div class="landing-card-emblem">
+              <svg viewBox="0 0 96 96" class="landing-svg-art" fill="none">
+                <ellipse cx="48" cy="79" rx="28" ry="7" fill="rgba(6, 46, 26, 0.35)" />
+                <path d="M28 24H18c0 12 4 20 12 22" stroke="#ffe166" stroke-width="5" stroke-linecap="round" />
+                <path d="M68 24h10c0 12-4 20-12 22" stroke="#ffe166" stroke-width="5" stroke-linecap="round" />
+                <path d="M28 18h40v21c0 12-9 21-20 21s-20-9-20-21V18z" fill="url(#trophyGold)" stroke="#fff7cf" stroke-width="2.2" />
+                <rect x="42" y="59" width="12" height="10" rx="2" fill="#e69500" stroke="#fff3b8" stroke-width="1.5" />
+                <rect x="30" y="68" width="36" height="9" rx="4" fill="#c97200" stroke="#ffe680" stroke-width="2" />
+                <path d="M48 25l3.2 6.8 7.5 1-5.5 5.2 1.4 7.4L48 41.8l-6.6 3.6 1.4-7.4-5.5-5.2 7.5-1L48 25z" fill="#fffdf0" />
+                <defs>
+                  <linearGradient id="trophyGold" x1="28" y1="18" x2="68" y2="60" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fff5b8" />
+                    <stop offset="50%" stop-color="#ffbe26" />
+                    <stop offset="100%" stop-color="#d97200" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <strong class="landing-card-title">Aturan &amp; Poin</strong>
+          </button>
+
+          <button id="btn-landing-settings-card" type="button" class="landing-card landing-card--amber">
+            <div class="landing-card-emblem">
+              <svg viewBox="0 0 96 96" class="landing-svg-art" fill="none">
+                <ellipse cx="48" cy="79" rx="28" ry="7" fill="rgba(45, 18, 5, 0.35)" />
+                <path d="M48 16l5 6 8-1 2 8 7 3-2 8 5 6-5 6 2 8-7 3-2 8-8-1-5 6-5-6-8 1-2-8-7-3 2-8-5-6 5-6-2-8 7-3 2-8 8 1 5-6z" fill="url(#gearGold)" stroke="#fff6cc" stroke-width="2.2" stroke-linejoin="round" />
+                <circle cx="48" cy="48" r="14" fill="#5c2d12" stroke="#ffe484" stroke-width="2.5" />
+                <circle cx="48" cy="48" r="6" fill="#ffe678" />
+                <defs>
+                  <linearGradient id="gearGold" x1="20" y1="16" x2="76" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fff3b0" />
+                    <stop offset="50%" stop-color="#ffba24" />
+                    <stop offset="100%" stop-color="#c96500" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <strong class="landing-card-title">Pengaturan</strong>
+          </button>
+        </div>
+
+        <footer class="landing-footer">
+          <p class="landing-tagline">Main Gaple bareng waluh, di mana saja!</p>
+        </footer>
+      </section>
+
+      <!-- VIEW 1: LOBBY -->
+      <section id="view-lobby" class="view" aria-label="Lobby Gaple Barudak">
+        <header class="lobby-header">
+          <div class="brand">
+            <button id="btn-lobby-home" type="button" class="btn-wood-circle btn-wood-sm" title="Beranda" aria-label="Kembali ke Beranda">
+              <svg viewBox="0 0 24 24" class="corner-icon" fill="none">
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="brand-text">
+              <h1 class="brand-title">GAPLE BARUDAK</h1>
+            </div>
+          </div>
+
+          <div class="header-right-cluster">
+            <div id="db-config-badge" class="config-badge hidden" role="status">
+              <span class="config-dot" aria-hidden="true"></span>
+              <span>Isi <code>databaseURL</code> di <code>js/firebase-config.js</code></span>
+            </div>
+            <button id="btn-lobby-settings" type="button" class="btn-wood-circle btn-wood-sm" title="Pengaturan" aria-label="Pengaturan">
+              <svg viewBox="0 0 24 24" class="corner-icon" fill="none">
+                <circle cx="12" cy="12" r="3" fill="#ffe680" stroke="currentColor" stroke-width="1.8" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="#ffe680" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="lobby-grid">
+          <section class="luxury-panel panel-profile" aria-labelledby="heading-profile">
+            <div class="panel-header">
+              <h2 id="heading-profile" class="panel-title">Profil</h2>
+            </div>
+
+            <div class="field-group">
+              <label for="input-player-name" class="field-label">Nama Pemain</label>
+              <input
+                id="input-player-name"
+                type="text"
+                class="luxury-input"
+                placeholder="Nama panggilan..."
+                maxlength="16"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <div class="field-group avatar-section">
+              <span class="field-label">Avatar</span>
+              <div id="avatar-grid" class="avatar-grid" role="radiogroup" aria-label="Pilihan Avatar"></div>
+            </div>
+          </section>
+
+          <section class="luxury-panel panel-actions" aria-labelledby="heading-room-actions">
+            <div class="panel-header">
+              <h2 id="heading-room-actions" class="panel-title">Main bareng waluh</h2>
+            </div>
+
+            <div class="create-room-box">
+              <button id="btn-create-room" type="button" class="btn-gold btn-create">
+                <svg viewBox="0 0 24 24" class="btn-svg-icon" fill="none">
+                  <circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.22)" />
+                  <path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                </svg>
+                <span>Buat Room</span>
+              </button>
+            </div>
+
+            <div class="gold-divider" role="separator">
+              <span>ATAU</span>
+            </div>
+
+            <form id="form-join-room" class="join-room-form" novalidate>
+              <label for="input-room-code" class="field-label">Kode Room</label>
+              <div class="join-input-row">
+                <input
+                  id="input-room-code"
+                  type="text"
+                  class="luxury-input code-input"
+                  placeholder="ABCD"
+                  maxlength="12"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  aria-label="Kode Room 4 huruf"
+                />
+                <button id="btn-join-room" type="submit" class="btn-emerald-gold btn-join">
+                  Gabung
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- VIEW 2: WAITING ROOM -->
+      <section id="view-waiting" class="view" aria-label="Ruang Tunggu">
+        <header class="waiting-topbar">
+          <button id="btn-leave-room" type="button" class="btn-ghost-gold btn-leave">
+            <svg viewBox="0 0 24 24" class="btn-svg-icon" fill="none" stroke="currentColor" stroke-width="2.6">
+              <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Keluar</span>
+          </button>
+
+          <div class="waiting-status-cluster">
+            <span class="status-pill">Ruang Tunggu</span>
+            <span id="waiting-count" class="player-counter">1 / 4</span>
+            <div id="waiting-timer-group" class="waiting-timer-group" aria-label="Waktu Giliran">
+              <span class="timer-group-label">Waktu:</span>
+              <button type="button" class="timer-pill-btn" data-timer="15">15d</button>
+              <button type="button" class="timer-pill-btn is-active" data-timer="20">20d</button>
+              <button type="button" class="timer-pill-btn" data-timer="25">25d</button>
+              <button type="button" class="timer-pill-btn" data-timer="30">30d</button>
+            </div>
+          </div>
+
+          <div class="room-code-box" aria-label="Kode Room">
+            <span class="room-code-caption">KODE</span>
+            <strong id="display-room-code" class="room-code-value">----</strong>
+            <button id="btn-copy-code" type="button" class="btn-copy" title="Salin Kode Room">
+              <svg viewBox="0 0 24 24" class="copy-icon" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-btn-text">Salin</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="players-grid" class="players-grid" aria-live="polite"></div>
+
+        <footer class="waiting-footer">
+          <p id="waiting-hint" class="waiting-hint">Minimal 2 pemain untuk mulai</p>
+          <button id="btn-start-game" type="button" class="btn-gold btn-start" disabled>
+            Mulai Game
+          </button>
+        </footer>
+      </section>
+
+      <!-- VIEW 3: MEJA PERMAINAN GAPLE -->
+      <section id="view-game" class="view game-view" aria-label="Meja Permainan Gaple Barudak">
+        <div class="game-corner-tl">
+          <button
+            id="btn-game-back"
+            type="button"
+            class="btn-wood-circle"
+            title="Kembali"
+            aria-label="Kembali"
+          >
+            <svg viewBox="0 0 24 24" class="corner-icon" fill="none" stroke="currentColor" stroke-width="2.6">
+              <path d="M10 17l-5-5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M5 12h10a4 4 0 0 1 4 4v1" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div id="game-round-badge" class="game-round-badge">---- • R1</div>
+        </div>
+
+        <div class="game-corner-tr">
+          <button
+            id="btn-game-bgm"
+            type="button"
+            class="btn-wood-circle"
+            title="Musik Latar"
+            aria-label="Toggle Musik Latar"
+            aria-pressed="true"
+          >
+            <svg viewBox="0 0 24 24" class="corner-icon js-bgm-on" fill="none">
+              <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="6" cy="18" r="3" fill="#ffe680" stroke="currentColor" stroke-width="2" />
+              <circle cx="18" cy="16" r="3" fill="#ffe680" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <svg viewBox="0 0 24 24" class="corner-icon js-bgm-off hidden" fill="none">
+              <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+              <circle cx="6" cy="18" r="3" fill="#ffb4b4" fill-opacity="0.55" stroke="currentColor" stroke-width="2" />
+              <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button
+            id="btn-game-sfx"
+            type="button"
+            class="btn-wood-circle"
+            title="Efek Suara (SFX)"
+            aria-label="Toggle SFX"
+            aria-pressed="true"
+          >
+            <svg viewBox="0 0 24 24" class="corner-icon js-sfx-on" fill="none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffe680" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <svg viewBox="0 0 24 24" class="corner-icon js-sfx-off hidden" fill="none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffb4b4" fill-opacity="0.55" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+              <line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button
+            id="btn-game-settings"
+            type="button"
+            class="btn-wood-circle"
+            title="Pengaturan"
+            aria-label="Pengaturan"
+          >
+            <svg viewBox="0 0 24 24" class="corner-icon" fill="none">
+              <circle cx="12" cy="12" r="3" fill="#ffe680" stroke="currentColor" stroke-width="1.8" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="#ffe680" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="game-arena">
+          <div class="game-oval-table">
+            <div class="table-felt-inner"></div>
+            <div class="table-felt-watermark" aria-hidden="true">
+              <span class="watermark-main">DOMINO</span>
+              <span class="watermark-sub">GAPLE BARUDAK</span>
+            </div>
+
+            <div id="game-status-banner" class="game-status-banner" aria-live="polite">
+              Meja siap
+            </div>
+
+            <div id="seat-top" class="opponent-seat opponent-seat--top hidden"></div>
+            <div id="seat-left" class="opponent-seat opponent-seat--left hidden"></div>
+            <div id="seat-right" class="opponent-seat opponent-seat--right hidden"></div>
+
+            <!-- Area Jalur Kartu Zig-Zag & Zona Drop -->
+            <div id="board-viewport" class="board-viewport">
+              <div id="board-empty-hint" class="board-empty-hint">
+                Meja kosong
+              </div>
+              <div id="board-stage" class="board-stage"></div>
+
+              <div id="drop-zone-left" class="drop-zone drop-zone--left hidden" data-side="left">
+                KIRI
+              </div>
+              <div id="drop-zone-right" class="drop-zone drop-zone--right hidden" data-side="right">
+                KANAN
+              </div>
+              <div id="drop-zone-center" class="drop-zone drop-zone--center hidden" data-side="right">
+                TARUH
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dock Pemain Sendiri -->
+        <div class="player-dock">
+          <div id="seat-bottom" class="self-seat"></div>
+
+          <div class="hand-zone">
+            <button id="btn-pass-turn" type="button" class="btn-pass-turn hidden">
+              Lewat
+            </button>
+            <div id="my-hand" class="my-hand" aria-label="Kartu di Tangan"></div>
+          </div>
+        </div>
+
+        <!-- Popover Rincian Sisa Kartu (Muncul saat ditekan & ditahan) -->
+        <div id="card-counter-popover" class="card-counter-popover hidden" role="region" aria-label="Rincian Sisa Kartu"></div>
+
+        <!-- Bar Penunjuk Sisa Kartu (0 s/d 6) -->
+        <div id="card-counter-bar" class="card-counter-bar" aria-label="Sisa kartu di luar meja"></div>
+
+        <!-- Layer Perayaan Kemenangan -->
+        <div id="win-celebration-overlay" class="win-celebration-overlay hidden" aria-live="assertive">
+          <div class="celebration-sunburst" aria-hidden="true"></div>
+          <div class="celebration-banner">
+            <span id="celebration-mult" class="celebration-mult">x5</span>
+            <strong id="celebration-tier" class="celebration-tier">QUINTET</strong>
+            <span id="celebration-sub" class="celebration-sub">Menang!</span>
+          </div>
+          <div id="coin-flight-layer" class="coin-flight-layer" aria-hidden="true"></div>
+        </div>
+
+        <!-- Modal Hasil Ronde -->
+        <div id="modal-round-over" class="game-modal hidden" role="dialog" aria-modal="true" aria-labelledby="round-over-title">
+          <div class="game-modal-card">
+            <div id="round-over-winner-badge" class="modal-winner-badge"></div>
+            <h2 id="round-over-title" class="modal-title">Ronde Selesai!</h2>
+            <p id="round-over-subtitle" class="modal-subtitle"></p>
+            <div id="round-over-scores" class="round-scores-list"></div>
+            <p id="round-over-wait-hint" class="round-wait-hint hidden">
+              Menunggu Host...
+            </p>
+            <div class="modal-actions">
+              <button id="btn-next-round" type="button" class="btn-gold hidden">
+                Main Lagi
+              </button>
+              <button id="btn-modal-waiting" type="button" class="btn-emerald-gold hidden">
+                Ruang Tunggu
+              </button>
+              <button id="btn-modal-leave" type="button" class="btn-ghost-gold">
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Konfirmasi Keluar -->
+        <div id="modal-exit-game" class="game-modal hidden" role="dialog" aria-modal="true" aria-labelledby="exit-modal-title">
+          <div class="game-modal-card game-modal-card--compact">
+            <h2 id="exit-modal-title" class="modal-title">Keluar dari Meja?</h2>
+            <p class="modal-subtitle">
+              Kembali ke ruang tunggu atau keluar ke Lobby.
+            </p>
+            <div class="modal-actions">
+              <button id="btn-exit-waiting" type="button" class="btn-emerald-gold hidden">
+                Ruang Tunggu
+              </button>
+              <button id="btn-exit-lobby" type="button" class="btn-gold">
+                Lobby
+              </button>
+              <button id="btn-exit-cancel" type="button" class="btn-ghost-gold">
+                Batal
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Modal Pengaturan Global -->
+    <div id="modal-settings" class="game-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="game-modal-card game-modal-card--compact">
+        <h2 id="settings-modal-title" class="modal-title">Pengaturan</h2>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Musik Latar</strong>
+              <span>Irama tropis</span>
+            </div>
+            <button id="btn-toggle-bgm" type="button" class="btn-emerald-gold btn-toggle-pill" aria-pressed="true">
+              Aktif
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Efek &amp; Suara (SFX)</strong>
+              <span>Ketukan kartu &amp; suara</span>
+            </div>
+            <button id="btn-toggle-sfx" type="button" class="btn-emerald-gold btn-toggle-pill" aria-pressed="true">
+              Aktif
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <strong>Waktu Giliran</strong>
+              <span>Buang otomatis saat habis</span>
+            </div>
+            <div id="settings-timer-group" class="settings-timer-pills">
+              <button type="button" class="timer-pill-btn" data-timer="15">15d</button>
+              <button type="button" class="timer-pill-btn is-active" data-timer="20">20d</button>
+              <button type="button" class="timer-pill-btn" data-timer="25">25d</button>
+              <button type="button" class="timer-pill-btn" data-timer="30">30d</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-close-settings" type="button" class="btn-gold">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Aturan & Tingkatan Poin -->
+    <div id="modal-rules" class="game-modal hidden" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+      <div class="game-modal-card">
+        <h2 id="rules-modal-title" class="modal-title">Aturan &amp; Poin</h2>
+        <div class="rules-grid">
+          <div class="rule-tier-card">
+            <strong class="tier-name">Single (1x)</strong>
+            <span>Kartu habis biasa atau menang Gaple Mati.</span>
+          </div>
+          <div class="rule-tier-card">
+            <strong class="tier-name">Double (2x)</strong>
+            <span>Menutup ronde memakai kartu balak.</span>
+          </div>
+          <div class="rule-tier-card">
+            <strong class="tier-name">Triple (3x)</strong>
+            <span>Kartu penutup cocok ke ujung kiri dan kanan.</span>
+          </div>
+          <div class="rule-tier-card">
+            <strong class="tier-name">Quartet (4x)</strong>
+            <span>Menutup dengan balak 0-0 atau balak dua ujung kembar.</span>
+          </div>
+          <div class="rule-tier-card rule-tier-card--quintet">
+            <strong class="tier-name">Quintet (5x)</strong>
+            <span>Menutup dengan balak 0-0 saat kedua ujung meja bernilai 0.</span>
+          </div>
+        </div>
+        <p class="modal-subtitle">
+          Skor awal 10.000. Lewat otomatis -500 dan +500 ke pemain sebelumnya.
+        </p>
+        <div class="modal-actions">
+          <button id="btn-close-rules" type="button" class="btn-gold">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
